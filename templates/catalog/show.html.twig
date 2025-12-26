@@ -1,0 +1,31 @@
+{% extends 'layout.html.twig' %}
+{% block content %}
+    <div class="row">
+        <div class="col-9">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3 class="card-title">{{ course.name | upper }}</h3>
+                    <h6 class="card-subtitle mb-2 text-muted">
+                        {{ course.category.name }} — par {{ course.author.name }}
+                    </h6>
+                    <p class="card-text"><strong>Prix :</strong>
+                        {% if course.price > 0 %}
+                            {{ course.price | number_format(2,',', ' ') }} DH
+                        {% else %}
+                            Gratuit
+                        {% endif %}
+                    </p>
+                    <p class="card-text"><strong>Synopsis :</strong> {{ course.synopsis }}</p>
+                    <hr>
+                    <p class="card-text">{{ course.description }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-3">
+            {{ render(controller('App\\Controller\\CatalogController::similarCourses')) }}
+        </div>
+    </div>
+
+{% endblock content %}
+
+

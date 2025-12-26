@@ -1,0 +1,28 @@
+{% extends 'layout.html.twig' %}
+{% block content %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 mt-4 mb-5">
+        {% for item in 0..3 %}
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px; background-color: #f8f9fa;">
+                        <img src="{{ asset('images/dummy.png') }}" alt="Card image cap" class="img-fluid" style="max-height: 100%; max-width: 100%; object-fit: cover;" onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='block';"/>
+                        <span class="text-muted" style="display: none;">640 x 480</span>
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Card title</h5>
+                        <p class="card-text flex-grow-1">
+                            Some quick example text to build on the card title and make up the bulk of the
+                            card's content.
+                        </p>
+                        <a href="#" class="btn btn-link text-primary p-0 mt-auto">Go somewhere</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    <div class="row justify-content-center mt-4 mb-5">
+        <div class="col-auto">
+            <a href="{{ path('app_catalog_all') }}" class="btn btn-primary btn-lg px-5">Voir tous les cours</a>
+        </div>
+    </div>
+{% endblock content %}

@@ -1,0 +1,58 @@
+{% extends 'layout.html.twig' %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-md-6">
+            <img src="{{ product.image }}" class="img-fluid rounded" alt="{{ product.name }}">
+        </div>
+
+        <div class="col-md-6">
+            <h1 class="mb-3">{{ product.name }}</h1>
+            <p class="text-muted fs-4 mb-3">${{ product.price|number_format(2, '.', ',') }}</p>
+
+            <p class="mb-4">
+                {{ product.description }}
+            </p>
+
+            <ul class="list-unstyled mb-4">
+                <li><strong>Brand:</strong> {{ product.brand }}</li>
+                <li><strong>Color:</strong> {{ product.color }}</li>
+                <li><strong>Connectivity:</strong> {{ product.connectivity }}</li>
+                <li><strong>Battery Life:</strong> {{ product.batteryLife }}</li>
+            </ul>
+
+            {% if app.flashes is not empty %}
+                {% for label, messages in app.flashes %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ label == 'error' ? 'danger' : label }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                {% endfor %}
+            {% endif %}
+
+            {{ form_start(form, {'attr': {'method': 'post', 'action': path('app_product')}}) }}
+                <div class="mb-3">
+                    {{ form_label(form.quantity) }}
+                    {{ form_widget(form.quantity) }}
+                    {{ form_errors(form.quantity) }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form_label(form.color) }}
+                    {{ form_widget(form.color) }}
+                    {{ form_errors(form.color) }}
+                </div>
+
+                {{ form_widget(form.submit) }}
+                {{ form_rest(form) }}
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>
+{% endblock content %}
+
+
+
